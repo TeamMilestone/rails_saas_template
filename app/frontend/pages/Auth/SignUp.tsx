@@ -1,6 +1,7 @@
 import { Head, useForm } from '@inertiajs/react'
 import { FormEvent } from 'react'
 import { FormField } from '../../components/Auth/FormField'
+import Layout from '../../components/Layout'
 
 export default function SignUp({ errors }: { errors: Record<string, string[]> }) {
 	const form = useForm({
@@ -23,7 +24,7 @@ export default function SignUp({ errors }: { errors: Record<string, string[]> })
 	}
 
 	return (
-		<>
+		<Layout>
 			<Head title="Sign up" />
 			<div className="card w-full max-w-md mx-auto mt-12 bg-base-100 shadow-lg">
 				<div className="card-body">
@@ -60,6 +61,6 @@ export default function SignUp({ errors }: { errors: Record<string, string[]> })
 					</form>
 				</div>
 			</div>
-		</>
+		</Layout>
 	)
 }
