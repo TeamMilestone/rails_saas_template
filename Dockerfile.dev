@@ -1,0 +1,29 @@
+# Dockerfile.dev
+ARG RUBY_VERSION=3.3.5
+FROM ruby:${RUBY_VERSION}-slim
+
+# 1) Install system deps + Node & npm
+RUN apt-get update -qq \
+  && apt-get install --no-install-recommends -y \
+       curl build-essential git libpq-dev libyaml-dev pkg-config \
+       libjemalloc2 libvips postgresql-client \
+       nodejs npm \
+  && npm install -g yarn \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /rails
+
+# 2) Install Ruby gems
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# 3) Install JS deps
+COPY package.json ./
+# if you have yarn.lock, COPY it too
+RUN yarn install
+
+# 4) Copy the rest of your app
+COPY . .
+
+# 5) Default to your dev Procfile
+CMD ["bash", "-lc", "bin/dev"]
