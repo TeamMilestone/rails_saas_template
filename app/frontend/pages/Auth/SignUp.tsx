@@ -25,7 +25,9 @@ export default function SignUp({ errors }: { errors: Record<string, string[]> })
 	return (
 		<>
 			<Head title="Sign up" />
-			<form onSubmit={submit} className="space-y-4">
+			<div className="card w-full max-w-md mx-auto mt-12 bg-base-100 shadow-lg">
+				<div className="card-body">
+					<form onSubmit={submit} className="space-y-4">
 				<FormField
 					label="Email"
 					type="email"
@@ -50,10 +52,14 @@ export default function SignUp({ errors }: { errors: Record<string, string[]> })
 					onChange={(value) => form.setData('password_confirmation', value)}
 					error={errors.password_confirmation?.[0]}
 				/>
-				<button disabled={form.processing} className="btn btn-success">
-					{form.processing ? 'Signing up…' : 'Create account'}
-				</button>
-			</form>
+						<button
+							type="submit"
+							className="btn btn-accent btn-block"
+							disabled={form.processing}
+						>{form.processing ? "Signing up…" : "Sign up"}</button>
+					</form>
+				</div>
+			</div>
 		</>
 	)
 }
