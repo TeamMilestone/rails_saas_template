@@ -7,7 +7,7 @@ RUN apt-get update -qq \
   && apt-get install --no-install-recommends -y \
        curl build-essential git libpq-dev libyaml-dev pkg-config \
        libjemalloc2 libvips postgresql-client \
-       nodejs npm \
+       nodejs npm watchman \
   && npm install -g yarn \
   && rm -rf /var/lib/apt/lists/*
 
@@ -24,7 +24,7 @@ RUN yarn install --force
 
 # 4) Copy the rest of your app
 COPY . .
-RUN gem install foreman watchman --bindir /usr/local/bin
+RUN gem install foreman --bindir /usr/local/bin
 
 # 5) Default to your dev Procfile
 CMD ["bash", "-lc", "bin/dev"]
