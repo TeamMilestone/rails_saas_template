@@ -20,7 +20,7 @@ RUN bundle install
 # 3) Install JS deps
 COPY package.json ./
 # if you have yarn.lock, COPY it too
-RUN yarn install
+RUN yarn install --force
 
 # 4) Copy the rest of your app
 COPY . .
