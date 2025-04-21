@@ -1,6 +1,16 @@
 Rails.application.routes.draw do
-  resource :session
+  # Signup: GET /signup → users#new, POST /users → users#create
+  resources :users,
+            only: %i[new create],
+            path: "",
+            path_names: { new: "signup" }
+
+  # Signin / Signout
+  resource :session, only: %i[new create destroy]
+
+  # Password reset
   resources :passwords, param: :token
+  
   get 'inertia-example', to: 'inertia_example#index'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
