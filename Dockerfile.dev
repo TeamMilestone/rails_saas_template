@@ -24,6 +24,7 @@ RUN yarn install
 
 # 4) Copy the rest of your app
 COPY . .
+RUN gem install foreman watchman --bindir /usr/local/bin
 
 # 5) Default to your dev Procfile
 CMD ["bash", "-lc", "bin/dev"]
