@@ -1,0 +1,45 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: rails_saas_template_development
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  web:
+    # build using your app’s Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: bash -lc "bundle install && bin/dev"
+    volumes:
+      - .:/rails
+      # cache gems between restarts
+      - bundle-cache:/usr/local/bundle
+    ports:
+      - '3000:3000'
+    environment:
+      # Rails will pick up this DATABASE_URL
+      DATABASE_URL: postgres://postgres:password@db:5432/rails_saas_template_development
+      RAILS_ENV: development
+    depends_on:
+      - db
+
+# Optional: uncomment if you need Redis for caching/queues
+#  redis:
+#    image: redis:7-alpine
+#    ports:
+#      - '6379:6379'
+#    volumes:
+#      - redis-data:/data
+
+volumes:
+  db-data:
+  bundle-cache:
+#  redis-data:
