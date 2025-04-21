@@ -1,11 +1,11 @@
 Rails.application.routes.draw do
-  # Signup: GET /signup → users#new, POST /users → users#create
-  resources :users,
-            only: %i[new create],
-            path: "",
-            path_names: { new: "signup" }
+  # Render signup form
+  get "/signup", to: "users#new", as: "new_user"
 
-  # Signin / Signout
+  # Handle signup submission
+  post "/users",  to: "users#create", as: "users"
+
+  # Sign‑in / sign‑out
   resource :session, only: %i[new create destroy]
 
   # Password reset
