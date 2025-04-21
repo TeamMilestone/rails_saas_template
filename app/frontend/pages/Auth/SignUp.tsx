@@ -10,7 +10,11 @@ export default function SignUp({ errors }: { errors: Record<string, string[]> })
 
 	function submit(e: FormEvent) {
 		e.preventDefault()
-		form.post('/users', { onSuccess: () => { } })
+		form.post('/users', {
+			// wrap the form data in `user` to match params.require(:user)
+			data: { user: form.data },
+			onSuccess: () => { }
+		})
 	}
 
 	return (
