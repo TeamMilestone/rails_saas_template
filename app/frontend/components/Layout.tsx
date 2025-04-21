@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { usePage, Link } from '@inertiajs/react';
+import { usePage, Link, useForm } from '@inertiajs/react';
 
 interface User {
   email_address: string;
@@ -8,6 +8,23 @@ interface User {
 interface Props {
   currentUser?: User;
   children: ReactNode;
+}
+
+function SignOutButton() {
+  const form = useForm();
+  function handleSignOut() {
+    form.delete('/session');
+  }
+  
+  return (
+    <button 
+      onClick={handleSignOut} 
+      className="btn btn-ghost w-full text-left"
+      disabled={form.processing}
+    >
+      {form.processing ? 'Signing out...' : 'Sign out'}
+    </button>
+  );
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -27,9 +44,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               </label>
               <ul tabIndex={0} className="menu dropdown-content z-[1] p-2 shadow bg-base-100 rounded-box w-52 mt-4">
                 <li>
-                  <Link href="/session" method="delete" as="button">
-                    Sign out
-                  </Link>
+                  <SignOutButton />
                 </li>
               </ul>
             </div>
