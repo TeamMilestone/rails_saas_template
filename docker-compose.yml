@@ -18,8 +18,10 @@ services:
       dockerfile: Dockerfile.dev
     volumes:
       - .:/rails
+      - rails_node_modules:/rails/node_modules
     ports:
       - '3000:3000'
+      - '3036:3036'
     environment:
       DATABASE_URL: postgres://postgres:password@db:5432/rails_saas_template_development
       RAILS_ENV: development
@@ -29,3 +31,4 @@ services:
 volumes:
   db-data:
   bundle-cache:
+  rails_node_modules:
