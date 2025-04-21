@@ -33,9 +33,11 @@ export default function SignIn({ errors }: { errors: Record<string,string[]> }) 
           onChange={(value) => form.setData('password', value)}
           error={errors.password?.[0] || errors.credentials?.[0]}
         />
-        <button disabled={form.processing} className="btn btn-primary">
-          {form.processing ? 'Signing in…' : 'Sign in'}
-        </button>
+        <button
+          type="submit"
+          className="btn btn-primary btn-block"
+          disabled={form.processing}
+        >{form.processing ? "Signing in…" : "Sign in"}</button>
       </form>
     </>
   )
