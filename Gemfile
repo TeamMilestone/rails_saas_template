@@ -62,5 +62,5 @@ gem "inertia_rails", "~> 3.8"
 
 gem "vite_rails", "~> 3.0"
 
-gem "ruby-lsp", "~> 0.23.14", :group => :development
+gem "ruby-lsp", "~> 0.23.16", :group => :development
 gem "ruby-lsp-rails", "~> 0.4.0", :group => :development
